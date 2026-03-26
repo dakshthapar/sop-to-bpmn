@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Project-specific
+*.docx
+!data/*.docx
+SOP_TO_BPMN_BRIEF.md
+Implementation.md

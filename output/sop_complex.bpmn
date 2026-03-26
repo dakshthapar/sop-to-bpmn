@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://example.com/bpmn">
+  <process id="Process_1" isExecutable="false">
+    <startEvent id="start_1" name="Start" />
+    <task id="task_2" name="Receive new helpdesk ticket from the ticketing system." />
+    <task id="task_4" name="Log the ticket details including timestamp and reporter name." />
+    <task id="task_6" name="Read the ticket description and categorise the issue type." />
+    <exclusiveGateway id="gw_8" name="Determine if the issue is hardware-related." />
+    <task id="task_10" name="Escalate to the Hardware Support team and update ticket status to 'Escalated'." />
+    <task id="task_11" name="Assign ticket to the Software Support queue." />
+    <exclusiveGateway id="gw_12" name="" />
+    <task id="task_17" name="Send an automated acknowledgment to the reporter with the ticket ID." />
+    <task id="task_19" name="Set ticket priority based on severity reported." />
+    <task id="task_21" name="Schedule a follow-up review within 24 hours." />
+    <task id="task_23" name="Close ticket once resolution is confirmed by the reporter." />
+    <endEvent id="end_25" name="End" />
+    <sequenceFlow id="flow_3" sourceRef="start_1" targetRef="task_2" name="" />
+    <sequenceFlow id="flow_5" sourceRef="task_2" targetRef="task_4" name="" />
+    <sequenceFlow id="flow_7" sourceRef="task_4" targetRef="task_6" name="" />
+    <sequenceFlow id="flow_9" sourceRef="task_6" targetRef="gw_8" name="" />
+    <sequenceFlow id="flow_13" sourceRef="gw_8" targetRef="task_10" name="Yes" />
+    <sequenceFlow id="flow_14" sourceRef="task_10" targetRef="gw_12" name="" />
+    <sequenceFlow id="flow_15" sourceRef="gw_8" targetRef="task_11" name="No" />
+    <sequenceFlow id="flow_16" sourceRef="task_11" targetRef="gw_12" name="" />
+    <sequenceFlow id="flow_18" sourceRef="gw_12" targetRef="task_17" name="" />
+    <sequenceFlow id="flow_20" sourceRef="task_17" targetRef="task_19" name="" />
+    <sequenceFlow id="flow_22" sourceRef="task_19" targetRef="task_21" name="" />
+    <sequenceFlow id="flow_24" sourceRef="task_21" targetRef="task_23" name="" />
+    <sequenceFlow id="flow_26" sourceRef="task_23" targetRef="end_25" name="" />
+  </process>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="Process_1">
+      <bpmndi:BPMNShape bpmnElement="start_1">
+        <dc:Bounds x="50" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_2">
+        <dc:Bounds x="200" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_4">
+        <dc:Bounds x="350" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_6">
+        <dc:Bounds x="500" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="gw_8">
+        <dc:Bounds x="650" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_10">
+        <dc:Bounds x="800" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_11">
+        <dc:Bounds x="950" y="240" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="gw_12">
+        <dc:Bounds x="1100" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_17">
+        <dc:Bounds x="1250" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_19">
+        <dc:Bounds x="1400" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_21">
+        <dc:Bounds x="1550" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="task_23">
+        <dc:Bounds x="1700" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="end_25">
+        <dc:Bounds x="1850" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="flow_3">
+        <di:waypoint x="100" y="200" />
+        <di:waypoint x="200" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_5">
+        <di:waypoint x="300" y="200" />
+        <di:waypoint x="350" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_7">
+        <di:waypoint x="450" y="200" />
+        <di:waypoint x="500" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_9">
+        <di:waypoint x="600" y="200" />
+        <di:waypoint x="650" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_13">
+        <di:waypoint x="700" y="200" />
+        <di:waypoint x="800" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_14">
+        <di:waypoint x="900" y="120" />
+        <di:waypoint x="1100" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_15">
+        <di:waypoint x="700" y="200" />
+        <di:waypoint x="950" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_16">
+        <di:waypoint x="1050" y="280" />
+        <di:waypoint x="1100" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_18">
+        <di:waypoint x="1150" y="200" />
+        <di:waypoint x="1250" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_20">
+        <di:waypoint x="1350" y="200" />
+        <di:waypoint x="1400" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_22">
+        <di:waypoint x="1500" y="200" />
+        <di:waypoint x="1550" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_24">
+        <di:waypoint x="1650" y="200" />
+        <di:waypoint x="1700" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow_26">
+        <di:waypoint x="1800" y="200" />
+        <di:waypoint x="1850" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
